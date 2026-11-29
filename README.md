@@ -1,63 +1,46 @@
 # Out of Custody
 
-A browser-based reverse-detective puzzle. You are the suspect: assemble a defensible 48-hour alibi from evidence before Inspector Gaitonde's five-minute clock expires.
+A reverse-detective puzzle game where you're the suspect, not the cop.
 
-## Objective
+Play it here: [out-of-custody-gktm.vercel.app](https://out-of-custody-gktm.vercel.app)
 
-Fill each timeline block with evidence that fits its timestamp, keeps travel realistic, avoids contradictions, and does not place you at the crime scene. Submit the alibi and survive the block-by-block interrogation.
+## What's the idea?
 
-## Path A — The Domino Protocol
+Most mystery games give you a magnifying glass and ask you to catch the killer. This one flips it around: the police already think it's you, and you have 48 hours of your weekend to account for before Inspector Gaitonde walks in.
 
-Every placement triggers three linked effects:
+You get a stack of receipts, CCTV logs, toll tickets, bank records, digital trails, and witness statements. Drag them onto the timeline in order so every hour is covered, your travel times between cities actually make sense, and none of your evidence contradicts itself.
 
-1. **Evidence Web ripple:** shared cities and explicit evidence links can corroborate bank cards. Tight city jumps and an uncovered Crime Window scrutinize or compromise linked clues.
-2. **Suspicion and clock:** corroborated cards reduce suspicion by 15 points, add 15 seconds, and slow the clock to 0.85×. An isolated normal card adds 10 points. Scrutinized/compromised evidence, or any move above 50 suspicion, adds 25 points and accelerates the clock to 1.5× or 2×.
-3. **Board mutation:** crossing 50 scrutinizes unplaced witness and receipt cards. Crossing 75 locks the earliest filed block and seizes one bank card. Dropping below 15 opens the Inspector Blindspot, hints at a trap card, and reduces travel requirements around the Crime Window by 25%.
+## The Cases
 
-Scrutinized evidence must sit beside a digital or CCTV record to survive interrogation. The board keeps a three-step chain log and animates the affected evidence links.
+* **Case 01 — The Marine Drive Diamond** *(Rookie · 6 blocks)*
+  A 40-carat diamond disappeared from a sea-facing penthouse, and your prints are on the glass.
+* **Case 02 — The Lonavala Villa Fire** *(Seasoned · 8 blocks)*
+  Your rival's hill villa burned down right after the two of you had a very public argument.
+* **Case 03 — The Goa Express Heist** *(Mastermind · 8 blocks)*
+  A bank vault in Madgaon was cleared out before dawn while you were 50 minutes away in Goa.
 
-## Controls
+## The Twist: The Domino Protocol
 
-- Drag an evidence card to a timeline block, or select it and tap a block.
-- Return an unlocked card to the bank, or swap it into another block.
-- Ask your lawyer for up to two hints; each costs 30 seconds.
-- Submit the timeline to begin interrogation. The speaker control mutes synthesized music and effects.
+Cards don't sit on the board in isolation. Every move triggers a chain reaction across your unplaced evidence bank and the interrogation clock:
 
-## Cases
+* **Corroborate a link, buy yourself time:** Matching cities or linked clues corroborate nearby cards, drop Inspector suspicion by 15%, add 15 seconds to the timer, and slow the clock to `0.85×`.
+* **Force a bad jump, pay for it:** Tight city transfers, isolated crime-window placements, or impossible travel times put linked cards under scrutiny or compromise them outright—spiking suspicion by 25% and pushing the clock to `1.5×` or `2×` speed.
+* **Escalation thresholds:** Push suspicion past **50%** and remaining witnesses and receipts fall under High Scrutiny (requiring an adjacent CCTV or digital record to hold up). Cross **75%** and the Inspector locks your earliest timeline block and seizes a card straight out of your Evidence Bank.
+* **Inspector Blindspot:** Keep suspicion below **15%** to trigger Alibi Momentum—opening a blindspot that flags a trap card in your bank and shaves 25% off required travel times near the crime window.
 
-1. **The Marine Drive Diamond** — Rookie, six 8-hour blocks.
-2. **The Lonavala Villa Fire** — Seasoned, eight 6-hour blocks.
-3. **The Goa Express Heist** — Mastermind, eight 6-hour blocks.
+## How it plays
 
-Best scores are saved in the current browser.
+* **Every block has to be filled in order:** Left to right, earliest timestamp to latest. No gaps.
+* **Road times are strict:** Moving between Mumbai, Pune, Lonavala, Panjim, and Madgaon takes real driving time—and there are no flights on your record.
+* **Live placement warnings:** Hovering or selecting a slot tells you right away if a card's timestamp is off, if a road jump is impossible, or if a card needs CCTV or digital backup.
+* **Call your lawyer:** You get two hints per case, at the cost of 30 seconds each.
 
-## Development
+## Running it locally
 
-```sh
+Built with React 19, TypeScript, TanStack Router, Tailwind CSS, Framer Motion, and Web Audio for the procedural tension track.
+
+```bash
+git clone [https://github.com/Mohit008-hub/Out-Of-Custody.git](https://github.com/Mohit008-hub/Out-Of-Custody.git)
+cd Out-Of-Custody
 bun install
 bun run dev
-bun run test
-```
-
-## Technology
-
-TanStack Start, React, TypeScript, Tailwind CSS, Framer Motion, and the Web Audio API. Puzzle rules are plain game logic in `src/game/` and are covered by tests.
-
-## Known limitations
-
-- Three hand-authored cases are available in the game screen; the case-generation scaffold is not exposed as a player feature.
-- Best scores are stored per browser.
-- Short desktop viewports may scroll vertically.
-
-## AI and asset disclosure
-
-- Lovable AI assisted with code implementation, mechanics, and testing.
-- Evidence photos, case covers, the evidence-room background, and inspector portrait are AI-generated project assets.
-- The supplied Out of Custody logo was generated with Gemini and provided for this build.
-- Music and sound effects are synthesized in code; no audio recordings are used.
-- Lucide icons and the listed open-source packages retain their respective licenses.
-
-## Team
-
-- **Team Name:** LEGACY.DVLP
-- **Participant:** Mohit Kalal
